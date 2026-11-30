@@ -11,13 +11,13 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # 5. Теперь копируем код приложения
-COPY app.py .
+COPY server.py .
 
 # 6. Документируем порт
 EXPOSE 5000
 
 # 7. Команда запуска
-CMD ["python", "app.py"]
+CMD ["python", "server.py" ]
 
 # 8. Запуск контейнера
 # docker build -t python-app:v1 .
