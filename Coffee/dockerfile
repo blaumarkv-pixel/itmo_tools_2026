@@ -1,0 +1,27 @@
+# 1. Базовый образ — официальный Python (slim = меньше размер)
+FROM python:3.11-alpine
+
+# Установка curl
+RUN apk update && apk add --no-cache curl
+
+# 2. Рабочая директория внутри контейнера
+WORKDIR /app
+
+# 3. Сначала копируем ТОЛЬКО зависимости — для кэширования слоёв
+COPY server-coffee/requirements.txt .
+
+# 4. Устанавливаем зависимости
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 5. Теперь копируем код приложения
+COPY . .
+
+# 6. Документируем порт
+EXPOSE 5000
+
+# 7. Команда запуска
+CMD ["python", "server-coffee/server.py" ]
+
+# 8. Запуск контейнера
+# docker build -t python-app:v1 .
+# docker run -d --name py-app -p 5000:5000 python-app:v1
